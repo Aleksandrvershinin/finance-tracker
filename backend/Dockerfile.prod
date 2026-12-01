@@ -23,6 +23,8 @@ COPY --from=builder /usr/src/app/prisma ./prisma
 COPY package*.json ./
 
 RUN apt-get update && apt-get install -y libssl-dev
+RUN chown -R node:node /usr/src/app
+USER node
 EXPOSE 3000
 
 CMD ["node", "dist/src/main"]
